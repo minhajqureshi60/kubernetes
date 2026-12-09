@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: python-splunk-stack
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/minhajqureshi60/kubernetes
+    targetRevision: helm
+    path: python-splunk-chart
+    helm:
+      parameters:
+      - name: splunk.hecToken
+        value: "8fc2f092-bee3-461d-b025-804dc45f5de8"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
