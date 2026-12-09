@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: second-web-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://minhajqureshi60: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@github.com/minhajqureshi60/kubernetes.git
+    targetRevision: argocd
+    path: second-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
