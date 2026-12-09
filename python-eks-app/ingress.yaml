@@ -19,24 +19,17 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: monitoring-ingress
-  namespace: monitoring
+  name: splunk-ingress
+  namespace: splunk
 spec:
   ingressClassName: nginx
   rules:
   - http:
       paths:
-      - path: /grafana
+      - path: /splunk
         pathType: Prefix
         backend:
           service:
-            name: monitoring-grafana
+            name: splunk-service
             port:
-              number: 80
-      - path: /prometheus
-        pathType: Prefix
-        backend:
-          service:
-            name: monitoring-kube-prometheus-prometheus
-            port:
-              number: 9090
+              number: 8000
