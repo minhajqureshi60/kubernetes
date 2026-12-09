@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/minhajqureshi60/kubernetes
-    targetRevision: helm
+    targetRevision: argocd
     path: python-splunk-chart
     helm:
       parameters:
