@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://minhajqureshi60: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@github.com/minhajqureshi60/kubernetes.git
+    repoURL: https://github.com/minhajqureshi60/kubernetes
     targetRevision: argocd
     path: second-app
   destination:
